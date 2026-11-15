@@ -48,8 +48,7 @@ export async function login(req,res) {
         if(!user){
             return res.status(400).json({message:'Invalid email or password'})
         }
-
-        console.log(user)
+        
         const isValid = await comaparePassword(password,user.password)
 
         if(!isValid){
