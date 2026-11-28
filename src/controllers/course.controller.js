@@ -81,7 +81,7 @@ export async function loadUser(req,res) {
         res.status(200).json({newUser})
     } catch (err) {
         console.log('Couldnt log in')
-        res.status(400).send('Couldnt log in ',err)
+        res.status(400).json({error:'Couldnt log in ',err})
     } finally{
         await browser.close()
     }
