@@ -6,10 +6,10 @@ const dashboard_url = 'https://bowenstudent.bowen.edu.ng/v2/dashboard2.php'
 
 
 
+
+
 async function loadPage(){
-    const browser = await puppeteer.launch({
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-        headless:false})
+    const browser = await puppeteer.launch({headless:false})
     const page = await browser.newPage()
     await page.goto(bowen_url)
     await page.locator('#username').fill('BU25SEN1063')
