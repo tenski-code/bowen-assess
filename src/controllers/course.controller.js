@@ -6,7 +6,7 @@ import { handleAssessmet } from "../scraper/handleAssessment.js";
 import { loadPage } from "../scraper/loadPage.js";
 import { courseInfo } from "../scraper/getCourseInfo.js";
 import { handleEnv } from "../scraper/handleAssessment.js";
-import { sshubSession } from "../utils/sshubsession.js";
+import { setPortalSession,getPortalSession } from "../utils/sshubsession.js";
 import User from "../models/user.model.js";
 
 const bowen_url = 'https://bowenstudent.bowen.edu.ng/'
@@ -59,11 +59,22 @@ export async function loadUser(req,res) {
 
         req.user = newStudent
         //const courses = await getCourses(page)
-        sshubSession.set(req.user._id.toString(),{
-            password:password,
-            isLoggedIn:true
-        })
-        const {isLoggedIn} = sshubSession.get(req.user._id.toString())
+        // sshubSession.set(req.user._id.toString(),{
+        //     password:password,
+        //     isLoggedIn:true
+        // })
+        setPortalSession(req.user._id, password)
+
+        const session = getPortalSession(req.user._id);
+
+        if (!session) {
+            return res.status(401).json({ 
+                message: 'Session expired. Please log in again to continue.' 
+            });
+        }
+
+        const { isLoggedIn } = session;
+        //const {isLoggedIn} =  sshubSession.get(req.user._id.toString())
         
         const newUser = {...user,isLoggedIn}
         console.log(newUser)
@@ -84,7 +95,16 @@ export async function getUserCourses(req,res) {
         //const { matricNo, password} = req.body
         const user = await User.findById(req.user._id)
         const matricNum = user.matricNo
-        const {password,isLoggedIn} = sshubSession.get(req.user._id.toString())
+        const sessionData = getPortalSession(req.user._id);
+
+        if(!sessionData || !sessionData.password) {
+            return res.status(401).json({ 
+                message: 'Portal session expired. Please log in again.' 
+            });
+        }
+
+        const { password, isLoggedIn } = sessionData;
+
         browser = await puppeteer.launch({
         executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
@@ -107,13 +127,23 @@ export async function handleUserAssessment(req,res) {
         //const { matricNo, password} = req.body
         const user = await User.findById(req.user._id)
         const matricNum = user.matricNo
+
+        const sessionData = getPortalSession(req.user._id);
+
+        if(!sessionData || !sessionData.password) {
+            return res.status(401).json({ 
+                message: 'Portal session expired. Please log in again.' 
+            });
+        }
+
+        const { password, isLoggedIn } = sessionData;
+
+        const {courseCode} = req.params
         browser = await puppeteer.launch({
         executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
     })
     
-        const {password,isLoggedIn} = sshubSession.get(user._id.toString())
-        const {courseCode} = req.params
         const page = await loadPage(browser,matricNum,password)
         const fields = await handleAssessmet(browser,page,courseCode)
         if(fields === 0) {
@@ -136,7 +166,17 @@ export async function getCourseInfo(req,res) {
         //const { matricNo, password} = req.body
         const user = await User.findById(req.user._id)
         const matricNum = user.matricNo
-        const {password,isLoggedIn} = sshubSession.get(user._id.toString())
+
+        const sessionData = getPortalSession(req.user._id);
+
+        if(!sessionData || !sessionData.password) {
+            return res.status(401).json({ 
+                message: 'Portal session expired. Please log in again.' 
+            });
+        }
+
+        const { password, isLoggedIn } = sessionData;
+
         const {courseCode} = req.params
         browser = await puppeteer.launch({
         executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 

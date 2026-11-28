@@ -1,10 +1,10 @@
 import User from "../models/user.model.js"
-import { sshubSession } from "../utils/sshubsession.js"
+import { getPortalSession } from "../utils/sshubsession.js"
 
 export async function requireMatric(req,res,next) {
     try {
         const user = await User.findById(req.user._id)
-        const {password,isLoggedIn} = sshubSession.get(user._id.toString())
+        const {password,isLoggedIn} = getPortalSession(user._id)
 
         if(!user || !user.matricNo || !isLoggedIn){
             return res.status(400).json({message:'You need to log in to your portal'})

@@ -74,12 +74,16 @@ export async function handleAssessmet(browser,page,courseCode){
             }
 
         }
-        return true
     }
+    return true
 
 }
 
 export async function handleEnv(page){
+    page.on('dialog', async (dialog) => {
+        console.log('Alert detected:', dialog.message());
+        await dialog.accept();
+    });
     await page.waitForSelector('button.btn.btn-outline-info.btn-block')
     let hasNextPage = true
     const nextBtn = await page.$('button.btn.btn-outline-info.btn-block')
