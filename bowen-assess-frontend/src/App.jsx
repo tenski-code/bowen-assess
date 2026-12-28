@@ -14,6 +14,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import PublicRoute from './components/PublicRoute'
 import { DashboardLayout } from './layouts/DashBoardLayout'
 import { Toaster } from "@/components/ui/sonner";
+import NotFound from './components/NotFound'
 
 function App() {
 
@@ -44,6 +45,7 @@ function App() {
         </Route>
       </Route>
          
+      <Route path='*' element={<NotFound />} />
     </Routes>
     <Toaster richColors position="top-right" />
       
