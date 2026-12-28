@@ -32,10 +32,10 @@ export async function loadUser(req,res) {
         }
 
         browser = await puppeteer.launch({
-            executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
+            //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
             headless:true
         })
-
+     
         const user = await initializeUser(browser,cheerio,matricNum,password)
 
         let newStudent
@@ -96,7 +96,7 @@ export async function getUserCourses(req,res) {
         const { password, isLoggedIn } = sessionData;
 
         browser = await puppeteer.launch({
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
+        //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
     })
         const page = await loadPage(browser,matricNum,password)
@@ -130,7 +130,7 @@ export async function handleUserAssessment(req,res) {
 
         const {courseCode} = req.params
         browser = await puppeteer.launch({
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
+        //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
     })
     
@@ -168,7 +168,7 @@ export async function getCourseInfo(req,res) {
 
         const {courseCode} = req.params
         browser = await puppeteer.launch({
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
+        //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
     })
         const page = await loadPage(browser,matricNum,password)
@@ -219,7 +219,7 @@ export async function scanUserCourses(req,res) {
         }
         const { password, isLoggedIn } = sessionData;
         browser = await puppeteer.launch({
-        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
+        //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
     })
         const page = await loadPage(browser,matricNum,password)
