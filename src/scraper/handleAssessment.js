@@ -1,4 +1,4 @@
-export async function handleAssessmet(browser,page,courseCode){
+export async function handleAssessmet(browser,page,courseCode,radioVal,commentBoxVal){
     const base_url = 'https://bowenstudent.bowen.edu.ng/v2'
     await page.goto(base_url + '/courses2.php')
     await page.waitForSelector('h6.m-0.font-weight-bold.text-primary', { timeout: 60000 })
@@ -66,7 +66,7 @@ export async function handleAssessmet(browser,page,courseCode){
                     console.log(`Caught the ${i + 1} tab`)
                     await formTab.bringToFront();
                     await formTab.waitForSelector('button.btn.btn-outline-info.btn-block', { visible: true, timeout: 10000 });
-                    await handleEnv(formTab)
+                    await handleEnv(formTab,radioVal,commentBoxVal)
                 } catch (err) {
                     console.log('Failed to completely fill out assessment',err)
                 }
@@ -79,7 +79,7 @@ export async function handleAssessmet(browser,page,courseCode){
 
 }
 
-export async function handleEnv(page){
+export async function handleEnv(page,radioVal,commentBoxVal){
     page.on('dialog', async (dialog) => {
         console.log('Alert detected:', dialog.message());
         await dialog.accept();
@@ -92,7 +92,7 @@ export async function handleEnv(page){
 
         // Example: Auto-checking the first radio button option for every question
 
-    await page.$$eval('input[type="radio"][value="3"]', radios => {
+    await page.$$eval(`input[type="radio"][value='${radioVal}']`, radios => {
         radios.forEach(radio => radio.click());
     });
     while(hasNextPage){
@@ -103,7 +103,7 @@ export async function handleEnv(page){
                 // 2. Force the browser to set the value directly and announce the modification
                 await page.evaluate((el) => {
                     // Set the text value directly
-                    el.value = 'Nil';
+                    el.value = `${commentBoxVal}`;
                     
                     // Fire input and change events so React/Vue framework listeners pick up the update
                     el.dispatchEvent(new Event('input', { bubbles: true }));

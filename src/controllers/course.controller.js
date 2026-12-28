@@ -6,23 +6,17 @@ import { handleAssessmet } from "../scraper/handleAssessment.js";
 import { loadPage } from "../scraper/loadPage.js";
 import { courseInfo } from "../scraper/getCourseInfo.js";
 import { handleEnv } from "../scraper/handleAssessment.js";
-import { setPortalSession,getPortalSession } from "../utils/sshubsession.js";
+import { setPortalSession,getPortalSession,clearPortalSession } from "../utils/sshubsession.js";
 import User from "../models/user.model.js";
+import { scanCourses } from "../scraper/scanCourses.js";
 
 const bowen_url = 'https://bowenstudent.bowen.edu.ng/'
 const base_url = 'https://bowenstudent.bowen.edu.ng/v2'
 
-
- 
-//const page = await loadPage()
-
-
 export async function loadUser(req,res) {
     let browser
-
     
     try {
-        
         let{matricNum, password} = req.body
 
         if(!matricNum || !password){
@@ -30,11 +24,7 @@ export async function loadUser(req,res) {
         }       
 
         matricNum = matricNum.trim().toLowerCase()
-        
-       
-
-        //const id = req.user._id
-
+ 
         let student = await User.findById(req.user._id)
 
         if(student.matricNo && matricNum !== student.matricNo){
@@ -63,7 +53,7 @@ export async function loadUser(req,res) {
         //     password:password,
         //     isLoggedIn:true
         // })
-        setPortalSession(req.user._id, password)
+        setPortalSession(req.user._id, password,user)
 
         const session = getPortalSession(req.user._id);
 
@@ -124,7 +114,7 @@ export async function handleUserAssessment(req,res) {
     
     let browser
     try {
-        //const { matricNo, password} = req.body
+        const { radioVal, commentBoxVal} = req.body
         const user = await User.findById(req.user._id)
         const matricNum = user.matricNo
 
@@ -136,7 +126,7 @@ export async function handleUserAssessment(req,res) {
             });
         }
 
-        const { password, isLoggedIn } = sessionData;
+        const { password } = sessionData;
 
         const {courseCode} = req.params
         browser = await puppeteer.launch({
@@ -145,7 +135,7 @@ export async function handleUserAssessment(req,res) {
     })
     
         const page = await loadPage(browser,matricNum,password)
-        const fields = await handleAssessmet(browser,page,courseCode)
+        const fields = await handleAssessmet(browser,page,courseCode,radioVal,commentBoxVal)
         if(fields === 0) {
             res.status(200).json({fields:fields,message:'All fields already assessed'})
             return
@@ -163,7 +153,6 @@ export async function getCourseInfo(req,res) {
     
     let browser
     try {
-        //const { matricNo, password} = req.body
         const user = await User.findById(req.user._id)
         const matricNum = user.matricNo
 
@@ -196,3 +185,72 @@ export async function getCourseInfo(req,res) {
         await browser.close()
     }
 }
+
+export async function getStudent(req,res) {
+    try {
+        const user = await User.findById(req.user._id)
+        
+        if(getPortalSession(user._id) === null) return
+
+        const {password,isLoggedIn,student} = getPortalSession(user._id)
+
+        if(!user || !user.matricNo || !isLoggedIn){
+            return res.status(400).json({message:'You need to log in to your portal'})
+        }
+        res.json({isLoggedIn:true,student})
+    } catch (error) {
+        console.log('Cannot get current Student', error)
+        res.status(500).json({error:'Internal server error'})
+    }
+}
+
+export async function scanUserCourses(req,res) {
+    let browser
+    try {
+        const user = await User.findById(req.user._id)
+        const matricNum = user.matricNo
+
+        const sessionData = getPortalSession(req.user._id);
+
+        if(!sessionData || !sessionData.password) {
+            return res.status(401).json({ 
+                message: 'Portal session expired. Please log in again.' 
+            });
+        }
+        const { password, isLoggedIn } = sessionData;
+        browser = await puppeteer.launch({
+        executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
+        headless:true
+    })
+        const page = await loadPage(browser,matricNum,password)
+        const fields = await scanCourses(browser,page)
+        res.status(200).json({fields})
+    } catch (err) {
+        console.log('Couldnt Get courses',err.message,err)
+        res.status(400).send('Couldnt get Courses info',err.message,err)
+    }finally{
+        await browser.close()
+    }
+}
+
+export async function LogOutStudent(req,res) {
+    try {
+        const user = await User.findById(req.user._id)
+
+        if(getPortalSession(user._id) === null) return
+
+        const {password,isLoggedIn,student} = getPortalSession(user._id)
+
+        if(!user || !user.matricNo || !isLoggedIn){
+            return res.status(400).json({message:'You need to log in to your portal'})
+        }
+
+        clearPortalSession(user._id)
+        res.json({message:'User logged out of SSHUB'})
+    } catch (error) {
+        console.log('Cannot Log ot User', error)
+        res.status(500).json({error:'Internal server error'})
+    }
+}
+
+

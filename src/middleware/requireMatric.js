@@ -6,7 +6,7 @@ export async function requireMatric(req,res,next) {
         const user = await User.findById(req.user._id)
         const {password,isLoggedIn} = getPortalSession(user._id)
 
-        if(!user || !user.matricNo || !isLoggedIn){
+        if(!user || !user.matricNo || !isLoggedIn || !password ){
             return res.status(400).json({message:'You need to log in to your portal'})
         }
 

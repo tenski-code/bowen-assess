@@ -13,10 +13,10 @@ export async function requireAuth(req,res,next){
 
     } catch (error) {
         console.log('Invalid or expired token')
-        res.status(400).json({message:'Invalid Token'})
+        return res.status(400).json({message:'Invalid Token'})
     }
 
-    const user = await User.findById(decoded.id)
+    const user = await User.findById(decoded?.id)
 
     if(!user){
         return res.status(400).json({message:"User not found"})

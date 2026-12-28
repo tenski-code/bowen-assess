@@ -1,7 +1,7 @@
 const sshubSession = new Map();
 const SESSION_TTL = 15 * 60 * 1000; // Automatically deletes after 15 minutes
 
-export function setPortalSession(userId, password) {
+export function setPortalSession(userId, password,student) {
     const key = userId.toString();
 
     // If the user logs in again before the old timer finishes, reset the timer
@@ -17,6 +17,7 @@ export function setPortalSession(userId, password) {
     sshubSession.set(key, {
         password,
         isLoggedIn: true,
+        student,
         timer
     });
 }
