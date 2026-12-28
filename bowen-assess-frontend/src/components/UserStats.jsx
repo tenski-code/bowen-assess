@@ -55,22 +55,24 @@ const quickNavItems = [
 ];
 
 const UserStats = () => {
-  const { logOut } = useAuth();
+  const { user,logOut} = useAuth();
   const { sshubLoginMutation, sshubUser, isLoading, isLoggedInSshub } = useSshub();
   const { isPending } = sshubLoginMutation;
 
-  if (isLoading || isPending) {
+  if (isLoading || isPending || !user?.user) {
     return <SpinnerLoader fullScreen={false} label="Loading dashboard..." />;
   }
 
   const isPortalConnected = Boolean(sshubUser);
   const studentName = sshubUser?.student?.name ?? "User";
   const studentLevel = sshubUser?.student?.level ?? "N/A";
+  const matricNo = user?.user?.matricNo
+
 
   return (
     <div className="space-y-6">
       {/* 1. Portal Session Expired Banner */}
-      {!isPortalConnected && (
+      {(!isPortalConnected && matricNo ) && (
         <Alert className="flex flex-col items-start justify-between gap-4 border-amber-500/40 bg-amber-500/10 text-amber-950 dark:text-amber-200 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-3">
                     <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
@@ -99,6 +101,37 @@ const UserStats = () => {
                   </Button>
                 </Alert>
       )}
+
+       {(!matricNo && !isPortalConnected) && (
+        <Alert className="flex flex-col items-start justify-between gap-4 border-black bg-gray-500/10 text-amber-950 dark:text-gray-200  sm:flex-row sm:items-center">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 " />
+                    <div>
+                      <AlertTitle className="font-semibold">
+                        Create Portal Session
+                      </AlertTitle>
+                      <AlertDescription className="text-xs opacity-90 sm:text-sm">
+                       Connect your SSHUB student portal to sync your latest courses and assessment details.
+                      </AlertDescription>
+                    </div>
+                  </div>
+        
+                  <Button
+                    asChild
+                    size="sm"
+                    variant="outline"
+                    className="shrink-0 border-black bg-background/80 hover:bg-black hover:text-white"
+                  >
+                    <Link to='/preferences'>
+                      <RefreshCw
+                        className={`mr-1.5 h-3.5 w-3.5`}
+                      />
+                      Connect
+                    </Link>
+                  </Button>
+                </Alert>
+      )}
+      
 
       {/* 2. Welcome & Student Summary Card */}
       <Card className="border-border/60 shadow-sm">

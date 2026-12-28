@@ -27,7 +27,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link to="/" className="flex items-center gap-2.5 transition-opacity hover:opacity-90">
-          <img src={viteLogo} alt="Bowen Assess Logo" className="h-8 w-8 object-contain" />
+          <img src='/bowen-assess-logo.svg' alt="Bowen Assess Logo" className="h-8 w-8 object-contain" />
           <span className="text-xl font-bold tracking-tight text-foreground">
             Bowen Assess
           </span>

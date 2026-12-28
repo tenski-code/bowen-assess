@@ -1,4 +1,4 @@
-import {createContext, useContext, useEffect, useState} from 'react'
+import {createContext, useContext} from 'react'
 import { apiFetch } from '@/lib/apiFetch'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from "sonner";
@@ -30,7 +30,7 @@ export const AuthProvider = ({children}) => {
             onSuccess: (response) => {
                 if(response?.token){
                     localStorage.setItem('token',response.token)
-                    queryClient.setQueriesData(['currentUser'],response.user)
+                    queryClient.setQueryData(['currentUser'],response.user)
                     //console.log(response)
                 }
                 queryClient.invalidateQueries({queryKey:['currentUser']})

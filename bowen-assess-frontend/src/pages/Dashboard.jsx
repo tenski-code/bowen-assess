@@ -10,7 +10,7 @@ export const Dashboard = () => {
           Dashboard
         </h1>
         <p className="text-sm text-muted-foreground">
-          Manage your portal connection, view your courses, and preview your assessment manifest
+          Manage your portal connection, view your courses, and preview your course assessments
         </p>
       </div>
 

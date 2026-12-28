@@ -52,7 +52,7 @@ export function SideBar({ user, onSignOut }) {
             className="flex items-center gap-3.5 overflow-hidden px-1.5"
           >
             <img
-              src={viteLogo}
+              src='/bowen-assess-logo.svg'
               alt="Bowen Assess"
               className="h-7 w-7 shrink-0 object-contain"
             />

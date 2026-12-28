@@ -19,8 +19,8 @@ import viteLogo from "@/assets/vite.svg";
 
 const Register = () => {
     const [currentUser,setCurrentUser] = useState({
-        email:'testerteni2@123.com',
-        password:'12345'
+        email:'',
+        password:''
     })
 		const { registerMutation, user} = useAuth()
 		const [showPassword, setShowPassword] = useState(false);

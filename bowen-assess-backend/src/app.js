@@ -5,6 +5,7 @@ import authRoutes from './routes/auth.routes.js'
 import courseRoutes from './routes/course.routes.js'
 import { connectDB } from './config/db.js'
 import mongoose from 'mongoose'
+import job from './config/cron.js'
 
 const app = express()
 const PORT = process.env.PORT || 5001
@@ -27,6 +28,7 @@ app.use('/api/courses',courseRoutes)
 
 const startServer = async() => {
     try {
+        if(process.env.NODE_ENV === production) job.start()
         await connectDB()
         mongoose.connection.on('error', (err) => {
             console.error('MongoDB runtime error:', err.message);
