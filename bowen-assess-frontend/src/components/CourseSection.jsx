@@ -1,7 +1,7 @@
 import { useQuery} from '@tanstack/react-query'
 import { SpinnerLoader } from "@/components/Spinner"
 import { apiFetch } from '@/lib/apiFetch'
-import { useSshub } from '@/components/SshubContext'
+import { useSshub } from '@/contexts/SshubContext'
 import { BookOpen, Layers, Inbox } from "lucide-react";
 import {
   Card,

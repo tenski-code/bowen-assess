@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { NavLink, Link } from "react-router";
-import { useSshub } from "./SshubContext";
+import { useSshub } from "../contexts/SshubContext";
 import {
   LayoutDashboard,
   Eye,

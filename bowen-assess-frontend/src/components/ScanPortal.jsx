@@ -20,7 +20,7 @@ import {
 import { SpinnerLoader } from "@/components/Spinner";
 import { Link } from "react-router";
 import { apiFetch } from "@/lib/apiFetch";
-import { useSshub } from "./SshubContext";
+import { useSshub } from "../contexts/SshubContext";
 import AssessCourse from "./AssessCourse";
 
 

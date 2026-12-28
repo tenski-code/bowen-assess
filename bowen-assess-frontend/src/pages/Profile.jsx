@@ -1,7 +1,7 @@
 import React from "react";
 import { User, Mail, Hash, GraduationCap } from "lucide-react";
-import { useAuth } from "@/components/AuthContext";
-import { useSshub } from "@/components/SshubContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { useSshub } from "@/contexts/SshubContext";
 import {
   Card,
   CardContent,

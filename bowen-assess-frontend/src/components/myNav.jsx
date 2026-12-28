@@ -2,7 +2,7 @@ import React from 'react'
 import viteLogo from '../assets/vite.svg'
 import { Button } from '@/components/ui/button'
 import { Link } from 'react-router'
-import { useAuth } from './AuthContext'
+import { useAuth } from '../contexts/AuthContext'
 
 
 const NavBar = () => {

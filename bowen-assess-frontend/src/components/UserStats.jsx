@@ -13,8 +13,8 @@ import {
   CheckCircle2,
   XCircle,
 } from "lucide-react";
-import { useAuth } from "@/components/AuthContext";
-import { useSshub } from "@/components/SshubContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { useSshub } from "@/contexts/SshubContext";
 import { SpinnerLoader } from "@/components/Spinner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

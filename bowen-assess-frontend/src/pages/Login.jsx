@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { useAuth } from '@/components/AuthContext'
+import { useAuth } from '@/contexts/AuthContext'
 import { useNavigate } from 'react-router'
 import { Link } from "react-router";
 import { Eye, EyeOff, Loader2 } from "lucide-react";

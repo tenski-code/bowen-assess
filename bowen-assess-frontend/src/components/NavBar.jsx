@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { Menu, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "./AuthContext";
+import { useAuth } from "../contexts/AuthContext";
 import {
   Sheet,
   SheetContent,
