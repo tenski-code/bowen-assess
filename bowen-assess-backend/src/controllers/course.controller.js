@@ -36,8 +36,7 @@ export async function loadUser(req,res) {
                 '--disable-setuid-sandbox',
                 '--disable-dev-shm-usage', // Crucial for Render/Docker containers
                 '--disable-gpu',           // Saves significant RAM
-                '--no-zygote',             // Prevents extra child processes
-                '--single-process',        // Runs Chrome in a single process to cut memory usage
+                '--no-zygote',             // Prevents extra child processes      // Runs Chrome in a single process to cut memory usage
             ],
         })
      
@@ -72,7 +71,7 @@ export async function loadUser(req,res) {
         console.log(newUser)
         res.status(200).json({newUser})
     } catch (err) {
-        console.log('Couldnt log in')
+        console.log('Couldnt log in',err)
         res.status(400).json({error:'Couldnt log in ',err})
     } finally{
         await browser.close()
@@ -112,7 +111,7 @@ export async function getUserCourses(req,res) {
         const courses = await getCourses(page)
         res.status(200).json({courses})
     } catch (err) {
-        console.log('Couldnt Get courses')
+        console.log('Couldnt Get courses',err)
         res.status(400).send('Couldnt get Courses',err)
     } finally{
         await browser.close()
@@ -159,7 +158,7 @@ export async function handleUserAssessment(req,res) {
         }
         res.status(200).json({message:'Authomatic Filling Successful',success:'true'})
     } catch (err) {
-        console.log('Couldnt Get courses')
+        console.log('Couldnt Get courses',err)
         res.status(400).send('Couldnt get Courses')
     } finally{
         await browser.close()
