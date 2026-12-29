@@ -11,7 +11,7 @@ export async function requireMatric(req,res,next) {
         }
 
     } catch (error) {
-        console.log('Invalid or expired portal session')
+        console.log('Invalid or expired portal session',error)
         res.status(400).json({message:'Invalid Token'})
     }
 

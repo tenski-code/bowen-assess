@@ -12,7 +12,7 @@ export async function requireAuth(req,res,next){
         decoded = verifyToken(token)
 
     } catch (error) {
-        console.log('Invalid or expired token')
+        console.log('Invalid or expired token',error)
         return res.status(400).json({message:'Invalid Token'})
     }
 
