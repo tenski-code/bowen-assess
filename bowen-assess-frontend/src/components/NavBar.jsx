@@ -78,11 +78,11 @@ export function Navbar() {
               </Button>
             </SheetTrigger>
 
-            <SheetContent side="right" className="flex w-[300px] flex-col justify-between sm:w-[350px]">
+            <SheetContent side="right" className="flex w-75 flex-col justify-between sm:w-87.5">
               <div>
                 <SheetHeader className="border-b pb-4 text-left">
                   <SheetTitle className="flex items-center gap-2.5">
-                    <img src={viteLogo} alt="Bowen Assess Logo" className="h-7 w-7" />
+                    <img src='bowen-assess-logo.svg' alt="Bowen Assess Logo" className="h-7 w-7" />
                     <span className="font-bold">Bowen Assess</span>
                   </SheetTitle>
                 </SheetHeader>

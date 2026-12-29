@@ -28,7 +28,7 @@ app.use('/api/courses',courseRoutes)
 
 const startServer = async() => {
     try {
-        if(process.env.NODE_ENV === production) job.start()
+        if(process.env.NODE_ENV === 'production') job.start()
         await connectDB()
         mongoose.connection.on('error', (err) => {
             console.error('MongoDB runtime error:', err.message);

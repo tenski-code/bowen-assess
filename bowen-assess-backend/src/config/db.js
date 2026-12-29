@@ -1,4 +1,3 @@
-import 'dotenv/config'
 import { connect } from "mongoose";
 
 export async function connectDB(){

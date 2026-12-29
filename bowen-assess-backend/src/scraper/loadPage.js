@@ -1,5 +1,5 @@
 export async function loadPage(browser,matricNo,password){
-    const bowen_url = 'https://bowenstudent.bowen.edu.ng/'
+    const bowen_url = process.env.BOWEN_URL
     const page = await browser.newPage()
     await page.goto(bowen_url)
     await page.locator('#username').fill(matricNo) //bu25nsc1140 

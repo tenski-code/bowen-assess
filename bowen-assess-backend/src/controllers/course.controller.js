@@ -41,8 +41,6 @@ export async function loadUser(req,res) {
         let newStudent
         if(!student.matricNo){
             newStudent = await User.findByIdAndUpdate(req.user._id,{$set: {matricNo:matricNum}},{new:true})
-            //student.matricNo = matricNum
-            //newStudent = student.save()
         }else{
             newStudent = student
         }
@@ -64,7 +62,6 @@ export async function loadUser(req,res) {
         }
 
         const { isLoggedIn } = session;
-        //const {isLoggedIn} =  sshubSession.get(req.user._id.toString())
         
         const newUser = {...user,isLoggedIn}
         console.log(newUser)
@@ -82,7 +79,6 @@ export async function getUserCourses(req,res) {
     
     let browser
     try {
-        //const { matricNo, password} = req.body
         const user = await User.findById(req.user._id)
         const matricNum = user.matricNo
         const sessionData = getPortalSession(req.user._id);
@@ -93,7 +89,7 @@ export async function getUserCourses(req,res) {
             });
         }
 
-        const { password, isLoggedIn } = sessionData;
+        const { password } = sessionData;
 
         browser = await puppeteer.launch({
         //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
@@ -164,7 +160,7 @@ export async function getCourseInfo(req,res) {
             });
         }
 
-        const { password, isLoggedIn } = sessionData;
+        const { password } = sessionData;
 
         const {courseCode} = req.params
         browser = await puppeteer.launch({
@@ -192,7 +188,7 @@ export async function getStudent(req,res) {
         
         if(getPortalSession(user._id) === null) return
 
-        const {password,isLoggedIn,student} = getPortalSession(user._id)
+        const {isLoggedIn,student} = getPortalSession(user._id)
 
         if(!user || !user.matricNo || !isLoggedIn){
             return res.status(400).json({message:'You need to log in to your portal'})
@@ -217,7 +213,7 @@ export async function scanUserCourses(req,res) {
                 message: 'Portal session expired. Please log in again.' 
             });
         }
-        const { password, isLoggedIn } = sessionData;
+        const { password } = sessionData;
         browser = await puppeteer.launch({
         //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
         headless:true
@@ -239,9 +235,9 @@ export async function LogOutStudent(req,res) {
 
         if(getPortalSession(user._id) === null) return
 
-        const {password,isLoggedIn,student} = getPortalSession(user._id)
+        const {isLoggedIn,student} = getPortalSession(user._id)
 
-        if(!user || !user.matricNo || !isLoggedIn){
+        if(!user || !user.matricNo || !isLoggedIn || !student){
             return res.status(400).json({message:'You need to log in to your portal'})
         }
 

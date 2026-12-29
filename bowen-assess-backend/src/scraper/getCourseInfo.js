@@ -1,5 +1,5 @@
 export async function courseInfo(browser,page,courseCode){
-    const base_url = 'https://bowenstudent.bowen.edu.ng/v2'
+    const base_url = process.env.BOWEN_BASE
     await page.goto(base_url + '/courses2.php')
     await page.waitForSelector('h6.m-0.font-weight-bold.text-primary', { timeout: 60000 })
 

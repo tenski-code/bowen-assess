@@ -55,7 +55,7 @@ const Register = () => {
         to="/"
         className="mb-8 flex items-center gap-2.5 transition-opacity hover:opacity-90"
       >
-        <img src={viteLogo} alt="Bowen Assess Logo" className="h-8 w-8 object-contain" />
+        <img src='/bowen-assess-logo.svg' alt="Bowen Assess Logo" className="h-8 w-8 object-contain" />
         <span className="text-xl font-bold tracking-tight text-foreground">
           Bowen Assess
         </span>

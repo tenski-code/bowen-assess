@@ -1,5 +1,5 @@
 export async function initializeUser(browser,cheerio,matricNo,password){
-    const bowen_url = 'https://bowenstudent.bowen.edu.ng/'
+    const bowen_url = process.env.BOWEN_URL
     let name
     let level
     const page = await browser.newPage()

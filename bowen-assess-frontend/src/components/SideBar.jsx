@@ -26,9 +26,9 @@ const mainNavItems = [
   { to: "/courses", label: "Courses", icon: BookOpen },
 ];
 
-export function SideBar({ user, onSignOut }) {
+export function SideBar({ onSignOut }) {
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
-   const { sshubLoginMutation,sshubUser,isLoading,isLoggedInSshub } = useSshub()
+   const { sshubUser } = useSshub()
 
   // First 3 items for the mobile bottom bar
   const mobilePrimaryItems = mainNavItems.slice(0, 3);

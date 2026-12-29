@@ -1,7 +1,6 @@
 import * as cheerio from 'cheerio'
 
 export async function getCourses(page) {
-
     await page.waitForSelector('a.h5.font-weight-bold.text-secondary.text-uppercase.mb-0')
     await page.$eval('a[href="./coursereg2.php"]',e => e.click())
     await page.waitForSelector('h1.h3.mb-0.text-gray-800', { timeout: 60000 })
