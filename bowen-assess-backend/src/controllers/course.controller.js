@@ -36,7 +36,8 @@ export async function loadUser(req,res) {
                 '--disable-setuid-sandbox',
                 '--disable-dev-shm-usage', // Crucial for Render/Docker containers
                 '--disable-gpu',           // Saves significant RAM
-                '--no-zygote',             // Prevents extra child processes      // Runs Chrome in a single process to cut memory usage
+                '--no-zygote',
+                '--single-process',              // Prevents extra child processes      // Runs Chrome in a single process to cut memory usage
             ],
         })
      
