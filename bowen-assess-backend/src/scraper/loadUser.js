@@ -3,6 +3,15 @@ export async function initializeUser(browser,cheerio,matricNo,password){
     let name
     let level
     const page = await browser.newPage()
+    await page.setRequestInterception(true);
+    page.on('request', (req) => {
+        const type = req.resourceType();
+        if (['image', 'font', 'media'].includes(type)) {
+            req.abort();
+        } else {
+            req.continue();
+        }
+    });
     await page.goto(bowen_url)
     await page.locator('#username').fill(matricNo) //bu25nsc1140 
     await page.locator('#password').fill(password)

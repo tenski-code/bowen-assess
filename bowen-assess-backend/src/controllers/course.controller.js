@@ -10,9 +10,6 @@ import { setPortalSession,getPortalSession,clearPortalSession } from "../utils/s
 import User from "../models/user.model.js";
 import { scanCourses } from "../scraper/scanCourses.js";
 
-const bowen_url = 'https://bowenstudent.bowen.edu.ng/'
-const base_url = 'https://bowenstudent.bowen.edu.ng/v2'
-
 export async function loadUser(req,res) {
     let browser
     
@@ -33,7 +30,15 @@ export async function loadUser(req,res) {
 
         browser = await puppeteer.launch({
             //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
-            headless:true
+            headless:true,
+            args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage', // Crucial for Render/Docker containers
+                '--disable-gpu',           // Saves significant RAM
+                '--no-zygote',             // Prevents extra child processes
+                '--single-process',        // Runs Chrome in a single process to cut memory usage
+            ],
         })
      
         const user = await initializeUser(browser,cheerio,matricNum,password)
@@ -93,7 +98,15 @@ export async function getUserCourses(req,res) {
 
         browser = await puppeteer.launch({
         //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
-        headless:true
+        headless:true,
+        args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage', // Crucial for Render/Docker containers
+                '--disable-gpu',           // Saves significant RAM
+                '--no-zygote',             // Prevents extra child processes
+                '--single-process',        // Runs Chrome in a single process to cut memory usage
+            ],
     })
         const page = await loadPage(browser,matricNum,password)
         const courses = await getCourses(page)
@@ -127,7 +140,15 @@ export async function handleUserAssessment(req,res) {
         const {courseCode} = req.params
         browser = await puppeteer.launch({
         //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
-        headless:true
+        headless:true,
+        args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage', // Crucial for Render/Docker containers
+                '--disable-gpu',           // Saves significant RAM
+                '--no-zygote',             // Prevents extra child processes
+                '--single-process',        // Runs Chrome in a single process to cut memory usage
+            ],
     })
     
         const page = await loadPage(browser,matricNum,password)
@@ -165,7 +186,15 @@ export async function getCourseInfo(req,res) {
         const {courseCode} = req.params
         browser = await puppeteer.launch({
         //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
-        headless:true
+        headless:true,
+        args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage', // Crucial for Render/Docker containers
+                '--disable-gpu',           // Saves significant RAM
+                '--no-zygote',             // Prevents extra child processes
+                '--single-process',        // Runs Chrome in a single process to cut memory usage
+            ],
     })
         const page = await loadPage(browser,matricNum,password)
         const fields = await courseInfo(browser,page,courseCode)
@@ -216,7 +245,16 @@ export async function scanUserCourses(req,res) {
         const { password } = sessionData;
         browser = await puppeteer.launch({
         //executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 
-        headless:true
+        headless:true,
+        args: [
+                '--no-sandbox',
+                '--disable-setuid-sandbox',
+                '--disable-dev-shm-usage', // Crucial for Render/Docker containers
+                '--disable-gpu',           // Saves significant RAM
+                '--no-zygote',             // Prevents extra child processes
+                '--single-process',        // Runs Chrome in a single process to cut memory usage
+            ],
+        
     })
         const page = await loadPage(browser,matricNum,password)
         const fields = await scanCourses(browser,page)

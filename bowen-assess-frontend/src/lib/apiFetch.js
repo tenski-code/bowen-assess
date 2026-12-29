@@ -27,7 +27,7 @@ export async function apiFetch(path,options={}) {
         })
         return res.data
     } catch (e) {
-       // console.log('Couldnt Feth Data')
+        console.log('Couldnt Feth Data',e.response?.data?.message || e.message)
         throw e.response?.data?.message || e.message
     }
 }

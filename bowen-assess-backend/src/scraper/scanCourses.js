@@ -37,6 +37,15 @@ export async function scanCourses(browser,page){
 
   async function scanCourses(){
     const mainPage = await browser.newPage()
+    await mainPage.setRequestInterception(true);
+    mainPage.on('request', (req) => {
+        const type = req.resourceType();
+        if (['image', 'font', 'media'].includes(type)) {
+            req.abort();
+        } else {
+            req.continue();
+        }
+    });
     await mainPage.goto(base_url + '/assessment.php')
     await mainPage.waitForSelector('tbody tr')
 

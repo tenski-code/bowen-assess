@@ -31,7 +31,7 @@ const quickNavItems = [
   {
     to: "/preview",
     title: "Preview",
-    description: "Inspect and download your generated assessment manifest.",
+    description: " Inspect and scan to preview and submit pending course assessments.",
     icon: Eye,
   },
   {

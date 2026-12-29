@@ -11,7 +11,7 @@ const Preview = () => {
             Preview
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Connect your portal and scan to review and submit pending course assessments
+            Connect your portal and scan to preview and submit pending course assessments
           </p>
         </div>
 

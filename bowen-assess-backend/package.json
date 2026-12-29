@@ -19,6 +19,7 @@
     "cacheDirectory": ".cache/puppeteer"
   },
   "scripts": {
+    "start":"node --max-old-space-size=150 src/app.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/app.js"
   },
